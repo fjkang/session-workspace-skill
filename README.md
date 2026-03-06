@@ -17,13 +17,13 @@
 ### Via skills.sh (Recommended)
 
 \`\`\`bash
-npx skills add YOUR_USERNAME/session-workspace-skill
+npx skills add fjkang/session-workspace-skill
 \`\`\`
 
 ### Via Git Clone
 
 \`\`\`bash
-git clone https://github.com/YOUR_USERNAME/session-workspace-skill.git
+git clone https://github.com/fjkang/session-workspace-skill.git
 cd session-workspace-skill
 \`\`\`
 
@@ -226,8 +226,8 @@ MIT License - see [LICENSE](LICENSE) file for details
 
 ## 🌟 Support
 
-- **Issues**: https://github.com/YOUR_USERNAME/session-workspace-skill/issues
-- **skills.sh**: https://skills.sh/YOUR_USERNAME/session-workspace-skill
+- **Issues**: https://github.com/fjkang/session-workspace-skill/issues
+- **skills.sh**: https://skills.sh/fjkang/session-workspace-skill
 
 ---
 
