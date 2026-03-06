@@ -16,22 +16,22 @@
 
 ### Via skills.sh (Recommended)
 
-\`\`\`bash
+```bash
 npx skills add fjkang/session-workspace-skill
-\`\`\`
+```
 
 ### Via Git Clone
 
-\`\`\`bash
+```bash
 git clone https://github.com/fjkang/session-workspace-skill.git
 cd session-workspace-skill
-\`\`\`
+```
 
 ## 🚀 Quick Start
 
 ### Initialize Workspace
 
-\`\`\`python
+```python
 from session_workspace import get_workspace_path, init_workspace
 
 # Initialize workspace for current session
@@ -43,11 +43,11 @@ script_path = scripts_dir / "analysis.py"
 
 with open(script_path, 'w') as f:
     f.write("# Your script here")
-\`\`\`
+```
 
 ### Directory Structure
 
-\`\`\`
+```
 ~/.copaw/session_workspaces/<session_id>/
 ├── scripts/       # Python, shell scripts
 ├── screenshots/   # Images, screenshots
@@ -55,13 +55,13 @@ with open(script_path, 'w') as f:
 ├── outputs/       # Reports, generated docs
 ├── logs/          # Session logs
 └── cache/         # Temporary/cache files
-\`\`\`
+```
 
 ## 📚 Usage Examples
 
 ### Creating a Script
 
-\`\`\`python
+```python
 from session_workspace import get_workspace_path
 import os
 
@@ -75,11 +75,11 @@ import pandas as pd
 data = pd.read_csv("data/input.csv")
 print(data.head())
 ''')
-\`\`\`
+```
 
 ### Saving a Screenshot
 
-\`\`\`python
+```python
 from session_workspace import get_workspace_path
 import os
 
@@ -88,11 +88,11 @@ screenshot_path = os.path.join(screenshot_dir, "page.png")
 
 # Save screenshot to workspace
 # browser_use(action="screenshot", path=screenshot_path)
-\`\`\`
+```
 
 ### Generating a Report
 
-\`\`\`python
+```python
 from session_workspace import get_workspace_path
 import os
 
@@ -108,11 +108,11 @@ with open(report_path, 'w') as f:
 ## Recommendations
 ...
 ''')
-\`\`\`
+```
 
 ### Cross-Session Operations
 
-\`\`\`python
+```python
 from session_workspace import copy_from_session, list_all_sessions
 
 # List all sessions
@@ -128,7 +128,7 @@ copy_from_session(
 # Archive an old session
 from session_workspace import archive_session
 archive_session("1772612548970")
-\`\`\`
+```
 
 ## 🔧 API Reference
 
@@ -136,26 +136,26 @@ archive_session("1772612548970")
 
 | Function | Description |
 |-----------|-------------|
-| \`init_workspace()\` | Create workspace directory structure |
-| \`get_workspace_path()\` | Get workspace or subdirectory path |
-| \`workspace_exists()\` | Check if workspace exists |
-| \`workspace_info()\` | Get workspace statistics |
-| \`list_session_files()\` | List all files in workspace |
-| \`list_all_sessions()\` | List all session workspaces |
-| \`copy_from_session()\` | Copy file from another session |
-| \`archive_session()\` | Archive a session workspace |
-| \`delete_session()\` | Delete a session workspace |
+| `init_workspace()` | Create workspace directory structure |
+| `get_workspace_path()` | Get workspace or subdirectory path |
+| `workspace_exists()` | Check if workspace exists |
+| `workspace_info()` | Get workspace statistics |
+| `list_session_files()` | List all files in workspace |
+| `list_all_sessions()` | List all session workspaces |
+| `copy_from_session()` | Copy file from another session |
+| `archive_session()` | Archive a session workspace |
+| `delete_session()` | Delete a session workspace |
 
 ## 📊 File Organization
 
 | Type | Directory | Examples |
 |-------|-----------|----------|
-| Scripts | \`scripts/\` | \`.py\`, \`.sh\` files |
-| Screenshots | \`screenshots/\` | \`.png\`, \`.jpg\` images |
-| Data | \`data/\` | \`.json\`, \`.csv\`, \`.yaml\` files |
-| Outputs | \`outputs/\` | \`.md\`, \`.pdf\` reports |
-| Logs | \`logs/\` | \`.log\` files |
-| Cache | \`cache/\` | Temporary files |
+| Scripts | `scripts/` | `.py`, `.sh` files |
+| Screenshots | `screenshots/` | `.png`, `.jpg` images |
+| Data | `data/` | `.json`, `.csv`, `.yaml` files |
+| Outputs | `outputs/` | `.md`, `.pdf` reports |
+| Logs | `logs/` | `.log` files |
+| Cache | `cache/` | Temporary files |
 
 ## 🎓 Design Philosophy
 
@@ -168,13 +168,13 @@ Inspired by **OpenClaw's session isolation mechanism**, this skill provides:
 
 ## 🛡️ Best Practices
 
-✅ **Use \`get_workspace_path()\`** - Don't hardcode paths
+✅ **Use `get_workspace_path()`** - Don't hardcode paths
 ✅ **Organize by type** - Put files in appropriate subdirectories
-✅ **Use descriptive names** - \`analysis.py\` not \`script1.py\`
+✅ **Use descriptive names** - `analysis.py` not `script1.py`
 ✅ **Archive old sessions** - Don't delete unless sure
-✅ **Check existence first** - Use \`workspace_exists()\` before operations
+✅ **Check existence first** - Use `workspace_exists()` before operations
 
-❌ **Don't create files in root** - \`~/.copaw/script.py\` → Use workspace
+❌ **Don't create files in root** - `~/.copaw/script.py` → Use workspace
 ❌ **Don't mix sessions** - Keep files separated by session ID
 ❌ **Don't skip initialization** - Always ensure workspace exists
 ❌ **Don't hardcode paths** - Use provided functions
@@ -188,34 +188,34 @@ Inspired by **OpenClaw's session isolation mechanism**, this skill provides:
 
 ### Environment Variables
 
-\`\`\`bash
+```bash
 # Set custom copaw root (optional)
 export COPAW_ROOT=/custom/path/to/copaw
-\`\`\`
+```
 
 ### Default Location
 
-If \`COPAW_ROOT\` is not set, defaults to:
+If `COPAW_ROOT` is not set, defaults to:
 
-\`\`\`
+```
 ~/.copaw/
-\`\`\`
+```
 
 ## 🧪 Testing
 
-\`\`\`bash
+```bash
 # Run test suite
 cd scripts
 python test_workspace.py
 
 # Expected output: ✓ All tests passed! (6/6)
-\`\`\`
+```
 
 ## 🤝 Contributing
 
 Contributions are welcome! Please:
 
-1. Fork the repository
+1. Fork repository
 2. Create a feature branch
 3. Make your changes
 4. Submit a pull request
